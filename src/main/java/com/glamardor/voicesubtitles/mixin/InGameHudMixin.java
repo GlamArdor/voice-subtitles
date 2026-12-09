@@ -29,7 +29,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class InGameHudMixin {
 
 	@Inject(method = "render", at = @At("HEAD"))
-	private void voiceSubtitles$renderWhileHudHidden(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
-		SubtitleHud.renderWhileHidden(context, tickCounter);
+	private void voiceSubtitles$renderWhileHudHidden(DrawContext context, CallbackInfo ci) {
+		// 26.4: the hud no longer gets the tick counter, the draw context carries it
+		SubtitleHud.renderWhileHidden(context, context.getRenderTickCounter());
 	}
 }

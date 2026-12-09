@@ -330,8 +330,8 @@ public class SubtitleLogScreen extends Screen {
 	}
 
 	@Override
-	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-		super.render(context, mouseX, mouseY, delta);
+	public void render(DrawContext context) {
+		super.render(context);
 		context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 10, 0xFFFFFFFF);
 		// Said once, up front: half of this came out of a recogniser.
 		context.drawCenteredTextWithShadow(this.textRenderer,
@@ -561,7 +561,7 @@ public class SubtitleLogScreen extends Screen {
 			}
 
 			@Override
-			public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+			public void render(DrawContext context, boolean hovered) {
 				int x = getContentX();
 				int y = getContentY();
 				context.drawTextWithShadow(MinecraftClient.getInstance().textRenderer, text, x, y + 1, 0xFFFFFFFF);

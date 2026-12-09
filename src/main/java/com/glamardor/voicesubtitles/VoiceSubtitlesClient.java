@@ -31,7 +31,7 @@ public class VoiceSubtitlesClient implements ClientModInitializer {
 		// when it died, if it died.
 		CrashGuard.init();
 
-		HudElementRegistry.addLast(VoiceSubtitles.id("subtitle_feed"), SubtitleHud::render);
+		HudElementRegistry.addLast(VoiceSubtitles.id("subtitle_feed"), context -> SubtitleHud.render(context, context.getRenderTickCounter()));
 		OverHeadSubtitles.init();
 		ChatSubtitles.register();
 
@@ -77,7 +77,7 @@ public class VoiceSubtitlesClient implements ClientModInitializer {
 	 */
 	private void registerMenuProgress() {
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) ->
-				ScreenEvents.afterExtract(screen).register((rendered, context, mouseX, mouseY, delta) -> {
+				ScreenEvents.afterExtract(screen).register((rendered, context) -> {
 					if (client.world == null && DownloadState.isActive()) {
 						ProgressOverlay.render(context, client.textRenderer,
 								context.getScaledWindowWidth() / 2,

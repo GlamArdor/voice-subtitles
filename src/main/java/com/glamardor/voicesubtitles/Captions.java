@@ -98,7 +98,7 @@ public final class Captions {
 			return 0;
 		}
 
-		float alpha = MathHelper.clamp(fade, 0F, 1F) * line.rangeAlpha();
-		return Math.round(MathHelper.clamp(alpha, 0F, 1F) * 255F);
+		float alpha = Math.min(Math.max(fade, 0F), 1F) * line.rangeAlpha();
+		return Math.round(Math.min(Math.max(alpha, 0F), 1F) * 255F);
 	}
 }

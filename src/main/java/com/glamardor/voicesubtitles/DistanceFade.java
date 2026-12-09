@@ -56,7 +56,7 @@ public final class DistanceFade {
 
 		if (audible != null && audible > 0F && speaker != null && speaker != client.player) {
 			double distance = Math.sqrt(speaker.squaredDistanceTo(client.player));
-			float ratio = MathHelper.clamp((float) (distance / audible), 0F, 1F);
+			float ratio = Math.min(Math.max((float) (distance / audible), 0F), 1F);
 			// Ease the falloff so the caption stays readable through most of the
 			// range and only thins out near the edge of hearing.
 			float eased = ratio * ratio;
@@ -66,6 +66,6 @@ public final class DistanceFade {
 		if (line.whisper()) {
 			alpha *= cfg.whisperOpacity / 100F;
 		}
-		return MathHelper.clamp(alpha, 0.05F, 1F);
+		return Math.min(Math.max(alpha, 0.05F), 1F);
 	}
 }
