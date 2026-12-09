@@ -5,7 +5,7 @@ import com.glamardor.voicesubtitles.NameResolver;
 import com.glamardor.voicesubtitles.SpeakerColors;
 import com.glamardor.voicesubtitles.SubtitleFeed;
 import com.glamardor.voicesubtitles.config.VoiceSubtitlesConfig;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
@@ -47,7 +47,7 @@ public final class OverHeadSubtitles {
 		LevelRenderEvents.COLLECT_SUBMITS.register(OverHeadSubtitles::render);
 	}
 
-	private static void render(LevelRenderContext context) {
+	private static void render(LevelSubmitContext context) {
 		VoiceSubtitlesConfig cfg = VoiceSubtitlesConfig.get();
 		if (!cfg.enabled || (!cfg.voicePlacement.overHead() && !cfg.chatPlacement.overHead())) {
 			return;

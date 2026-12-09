@@ -50,7 +50,7 @@ public class FallbackConfigScreen extends Screen {
 	 * it would cover the captions these settings are adjusting.
 	 */
 	@Override
-	public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
+	public void renderBackground(DrawContext context) {
 		// Deliberately not calling super: no panorama, no blur, no darkening.
 	}
 
@@ -176,8 +176,8 @@ public class FallbackConfigScreen extends Screen {
 	}
 
 	@Override
-	public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-		super.render(context, mouseX, mouseY, delta);
+	public void render(DrawContext context) {
+		super.render(context);
 		context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, 18, 0xFFFFFFFF);
 		if (!ConfigScreenFactory.isClothPresent()) {
 			context.drawCenteredTextWithShadow(this.textRenderer,
@@ -289,7 +289,7 @@ public class FallbackConfigScreen extends Screen {
 		OptionSlider(String key, int current, int min, int max, Consumer<Integer> setter,
 		             Function<Integer, Text> display) {
 			super(0, 0, ROW_WIDTH, 20, Text.empty(),
-					MathHelper.clamp((current - min) / (double) (max - min), 0.0, 1.0));
+					Math.min(Math.max((current - min) / (double) (max - min), 0.0), 1.0));
 			this.key = key;
 			this.min = min;
 			this.max = max;
@@ -345,14 +345,14 @@ public class FallbackConfigScreen extends Screen {
 			}
 
 			@Override
-			public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+			public void render(DrawContext context, boolean hovered) {
 				int x = getContentX();
 				int y = getContentY();
 				int entryWidth = getContentWidth();
 				widget.setX(x);
 				widget.setY(y);
 				widget.setWidth(entryWidth);
-				widget.render(context, mouseX, mouseY, tickDelta);
+				widget.render(context);
 			}
 
 			@Override
@@ -375,7 +375,7 @@ public class FallbackConfigScreen extends Screen {
 			}
 
 			@Override
-			public void render(DrawContext context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+			public void render(DrawContext context, boolean hovered) {
 				int x = getContentX();
 				int y = getContentY();
 				int entryWidth = getContentWidth();

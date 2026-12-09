@@ -1,9 +1,9 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version '1.19.4'
+	id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
 	id 'maven-publish'
 }
 
-version = "${project.mod_version}+26.3"
+version = "${project.mod_version}+26.4"
 group = project.maven_group
 
 base {
@@ -198,6 +198,10 @@ dependencies {
 }
 
 loom {
+	// The intermediary modern-yarn is built on; Loom's default has no 26.4 and leaves the merged
+	// mappings without the official namespace, which breaks remapping sources.
+	useIntermediateMappings = true
+	intermediaryUrl = 'https://repo.codemc.io/repository/relativitymc/org/relativitymc/intermediary/%1$s/intermediary-%1$s-v2.jar'
 	runs {
 		selftest {
 			client()
