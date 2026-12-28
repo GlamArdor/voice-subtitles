@@ -1,5 +1,7 @@
 # Voice Subtitles
 
+[![Support me on Boosty](https://img.shields.io/badge/Support_me-Boosty-F15F2C?logo=boosty&logoColor=white)](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=voice-subtitles)
+
 Live subtitles for [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat): who is speaking, and what they are saying, in a caption feed along the bottom of the screen, or along the top if that suits your interface better.
 
 **Voice chat leaves some players out.** If you are deaf or hard of hearing, proximity voice chat is a conversation happening around you that you cannot join – on roleplay servers, where most of the story is told out loud, that means missing the game itself. The same is true if you play with the sound off, in a noisy room, or in a language you read more easily than you hear. This mod puts that conversation on screen.
@@ -200,3 +202,9 @@ The conversation log is written as you play so it survives closing the game, and
 ## Licence
 
 LGPL-3.0-or-later
+
+## Links
+
+This mod is free. If you like it, [support me on Boosty](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=voice-subtitles): it helps me keep making new ones. My Figura avatars live there too.
+
+[Boosty](https://boosty.to/glam_ardor?utm_source=git&utm_medium=readme&utm_campaign=voice-subtitles) · [Modrinth](https://modrinth.com/user/Glam_Ardor) · [GitHub](https://github.com/GlamArdor) · [Codeberg](https://codeberg.org/Glam_Ardor) · [Discord](https://discord.com/users/276416041188458499)
